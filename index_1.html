@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Análisis Innatia — Dietas Preiniciales Pollo de Engorde</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --brand:      #1B6B3A;
+    --brand-lt:   #2E8B57;
+    --brand-dim:  #D4EDDA;
+    --gold:       #C9891E;
+    --gold-dim:   #FDF3DC;
+    --red:        #C0392B;
+    --red-dim:    #FDECEA;
+    --bg:         #F7F8F5;
+    --surface:    #FFFFFF;
+    --border:     #DDE1D8;
+    --text:       #1A1E18;
+    --muted:      #6B7468;
+    --mono:       'IBM Plex Mono', monospace;
+    --sans:       'Inter', sans-serif;
+    --radius:     10px;
+    --shadow:     0 2px 12px rgba(27,107,58,.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--brand);
+    color: #fff;
+    padding: 28px 40px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .header-icon { font-size: 40px; line-height: 1; flex-shrink: 0; }
+  .header-text h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -.3px;
+    line-height: 1.2;
+  }
+  .header-text p {
+    font-size: 13px;
+    opacity: .75;
+    margin-top: 4px;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,.18);
+    border-radius: 20px;
+    padding: 2px 10px;
+    font-size: 11px;
+    font-family: var(--mono);
+    margin-top: 8px;
+  }
+
+  /* ── LAYOUT ── */
+  .main {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  .section-title {
+    font-size: 11px;
+    font-family: var(--mono);
+    font-weight: 600;
+    color: var(--brand);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  /* ── INPUT GRID ── */
+  .inputs-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+  @media(max-width:680px){ .inputs-wrap { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-cc  { background: #3B82F6; }
+  .dot-inn { background: var(--gold); }
+  .dot-mkt { background: var(--brand); }
+
+  .card-title {
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+  }
+  @media(max-width:380px){ .field-grid { grid-template-columns: 1fr; } }
+
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  input[type="number"] {
+    font-family: var(--mono);
+    font-size: 13px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 10px;
+    color: var(--text);
+    background: var(--bg);
+    width: 100%;
+    transition: border-color .15s;
+    -moz-appearance: textfield;
+  }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+  input[type="number"]:focus {
+    outline: none;
+    border-color: var(--brand);
+    background: #fff;
+  }
+
+  /* ── MARKET CARD ── */
+  .market-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 28px;
+  }
+  .market-card .field-grid { grid-template-columns: repeat(3, 1fr); }
+  @media(max-width:600px){ .market-card .field-grid { grid-template-columns: 1fr 1fr; } }
+
+  /* ── RESULTS ── */
+  .results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+  @media(max-width:680px){ .results-grid { grid-template-columns: 1fr; } }
+
+  .result-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+  .result-rows { display: flex; flex-direction: column; gap: 0; }
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 8px;
+  }
+  .result-row:last-child { border-bottom: none; }
+  .result-label {
+    font-size: 12px;
+    color: var(--muted);
+    flex: 1;
+  }
+  .result-vals {
+    display: flex;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+  .val {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    min-width: 72px;
+    text-align: right;
+  }
+  .val-cc  { color: #3B82F6; }
+  .val-inn { color: var(--gold); }
+
+  .col-headers {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    padding-bottom: 6px;
+    margin-bottom: 2px;
+  }
+  .col-label {
+    font-size: 10px;
+    font-family: var(--mono);
+    font-weight: 600;
+    min-width: 72px;
+    text-align: right;
+    letter-spacing: .04em;
+  }
+  .col-cc  { color: #3B82F6; }
+  .col-inn { color: var(--gold); }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  @media(max-width:700px){ .highlight-grid { grid-template-columns: 1fr 1fr; } }
+  @media(max-width:380px){ .highlight-grid { grid-template-columns: 1fr; } }
+
+  .highlight-box {
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .hl-green { background: var(--brand-dim); border: 1px solid #A8D5B5; }
+  .hl-gold  { background: var(--gold-dim);  border: 1px solid #F0C97A; }
+  .hl-red   { background: var(--red-dim);   border: 1px solid #F0A8A0; }
+  .hl-gray  { background: #EEF0EC;          border: 1px solid var(--border); }
+
+  .hl-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    font-family: var(--mono);
+  }
+  .hl-green .hl-label { color: var(--brand); }
+  .hl-gold  .hl-label { color: #8A5A00; }
+  .hl-red   .hl-label { color: var(--red); }
+  .hl-gray  .hl-label { color: var(--muted); }
+
+  .hl-value {
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .hl-green .hl-value { color: var(--brand); }
+  .hl-gold  .hl-value { color: #8A5A00; }
+  .hl-red   .hl-value { color: var(--red); }
+  .hl-gray  .hl-value { color: var(--text); }
+
+  .hl-sub { font-size: 11px; color: var(--muted); }
+
+  /* ── BAR CHART ── */
+  .chart-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 28px;
+  }
+  .bars-wrap { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+  .bar-row { display: flex; flex-direction: column; gap: 4px; }
+  .bar-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .bar-meta span:last-child { font-family: var(--mono); font-weight: 600; color: var(--text); }
+  .bar-track {
+    height: 18px;
+    background: var(--bg);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width .4s cubic-bezier(.4,0,.2,1);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 6px;
+  }
+  .bar-fill.cc  { background: #3B82F6; }
+  .bar-fill.inn { background: var(--gold); }
+
+  /* ── FOOTER NOTE ── */
+  .note {
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    line-height: 1.7;
+  }
+  .note strong { color: var(--text); }
+
+  /* ── TOGGLE SECTION ── */
+  details { margin-bottom: 18px; }
+  summary {
+    cursor: pointer;
+    font-size: 11px;
+    font-family: var(--mono);
+    font-weight: 600;
+    color: var(--brand);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    background: var(--brand-dim);
+    border-radius: 6px;
+    border: 1px solid #A8D5B5;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  summary::before { content: '▶'; font-size: 8px; }
+  details[open] summary::before { content: '▼'; }
+  .detail-body { padding: 14px 0 0; }
+
+  /* ── DIVIDER ── */
+  .divider { height: 1px; background: var(--border); margin: 24px 0; }
+
+  /* ── CONCLUSIÓN ── */
+  .conclusion-wrap {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 2px solid var(--brand);
+    box-shadow: 0 4px 24px rgba(27,107,58,.13);
+    margin-bottom: 28px;
+  }
+  .conclusion-wrap.tie {
+    border-color: var(--gold);
+    box-shadow: 0 4px 24px rgba(201,137,30,.13);
+  }
+  .conclusion-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    background: var(--brand);
+    color: #fff;
+  }
+  .conclusion-wrap.tie .conclusion-header { background: var(--gold); }
+  .conclusion-trophy { font-size: 36px; line-height: 1; flex-shrink: 0; }
+  .conclusion-winner-label {
+    font-size: 10px;
+    font-family: var(--mono);
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    opacity: .75;
+    margin-bottom: 2px;
+  }
+  .conclusion-winner-name {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .conclusion-winner-sub {
+    font-size: 12px;
+    opacity: .8;
+    margin-top: 2px;
+  }
+  .conclusion-score-pill {
+    margin-left: auto;
+    background: rgba(255,255,255,.18);
+    border-radius: 30px;
+    padding: 6px 16px;
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .conclusion-body {
+    background: var(--surface);
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .score-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .score-row.win-cc  { background: #EFF6FF; border-color: #BFDBFE; }
+  .score-row.win-inn { background: var(--gold-dim); border-color: #F0C97A; }
+  .score-row.draw    { background: #F3F4F6; border-color: #D1D5DB; }
+  .score-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .score-text-wrap { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+  .score-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-family: var(--mono); }
+  .score-insight { font-size: 13px; color: var(--text); line-height: 1.55; }
+  .score-insight strong { color: var(--brand); }
+  .score-row.win-cc .score-insight strong { color: #1D4ED8; }
+  .score-row.draw   .score-insight strong { color: var(--text); }
+
+  /* ── HEADER AGE CHIPS ── */
+  .header-ages {
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .header-age-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 8px;
+    padding: 6px 14px;
+  }
+  .chip-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .chip-cc  { background: #93C5FD; }
+  .chip-inn { background: #FCD34D; }
+  .chip-name {
+    font-size: 11px;
+    font-family: var(--mono);
+    color: rgba(255,255,255,.7);
+    min-width: 72px;
+  }
+  .chip-value {
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+  }
+  @media(max-width:600px){
+    header { flex-wrap: wrap; }
+    .header-ages { margin-left: 0; flex-direction: row; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-icon">🐓</div>
+  <div class="header-text">
+    <h1>Análisis Comparativo — Dietas Preiniciales</h1>
+    <p>Retorno de inversión · Pollo de engorde</p>
+    <span class="badge">Innatia vs. Chick Care</span>
+  </div>
+  <div class="header-ages">
+    <div class="header-age-chip">
+      <span class="chip-dot chip-cc"></span>
+      <span class="chip-name">Chick Care</span>
+      <span class="chip-value"><span id="header-edad-cc">35</span> días</span>
+    </div>
+    <div class="header-age-chip">
+      <span class="chip-dot chip-inn"></span>
+      <span class="chip-name">Innatia</span>
+      <span class="chip-value"><span id="header-edad-inn">35</span> días</span>
+    </div>
+  </div>
+</header>
+
+<div class="main">
+
+  <!-- ── PARÁMETROS DE MERCADO ── -->
+  <p class="section-title">⚙ Parámetros de mercado</p>
+  <div class="market-card">
+    <div class="card-header">
+      <div class="card-dot dot-mkt"></div>
+      <span class="card-title">Condiciones generales del lote</span>
+    </div>
+    <div class="field-grid">
+      <div class="field">
+        <label>N° Animales Inicial</label>
+        <input type="number" id="animales" value="100000" step="1000" min="1">
+      </div>
+      <div class="field">
+        <label>Precio venta (U$/Lb)</label>
+        <input type="number" id="precio_lb" value="0.65" step="0.01" min="0.01">
+      </div>
+      <div class="field">
+        <label>Consumo preinicial (kg/ave)</label>
+        <input type="number" id="consumo_pi" value="0.2" step="0.01" min="0.01">
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PARÁMETROS POR DIETA ── -->
+  <p class="section-title">📋 Parámetros por dieta</p>
+  <div class="inputs-wrap">
+
+    <!-- Chick Care -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-dot dot-cc"></div>
+        <span class="card-title">Chick Care (Control)</span>
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label>Peso final (kg/ave)</label>
+          <input type="number" id="cc_peso" value="2.31" step="0.01" min="0.1">
+        </div>
+        <div class="field">
+          <label>Mortalidad (%)</label>
+          <input type="number" id="cc_mort" value="2.7" step="0.1" min="0" max="100">
+        </div>
+        <div class="field">
+          <label>Edad del lote (días)</label>
+          <input type="number" id="cc_edad" value="35" step="1" min="1" max="120">
+        </div>
+        <div class="field">
+          <label>Consumo Ave (g)</label>
+          <input type="number" id="cc_consumo_g" value="3927" step="10" min="1">
+        </div>
+        <div class="field">
+          <label>Conversión alimenticia</label>
+          <input type="number" id="cc_conv" value="1.70" step="0.01" min="0.5">
+        </div>
+        <div class="field">
+          <label>Costo alimento (U$/ton)</label>
+          <input type="number" id="cc_costo_ton" value="630" step="5" min="1">
+        </div>
+        <div class="field">
+          <label>Inversión PI (U$/ton)</label>
+          <input type="number" id="cc_pi_ton" value="675" step="5" min="0">
+        </div>
+      </div>
+    </div>
+
+    <!-- Innatia -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-dot dot-inn"></div>
+        <span class="card-title">Innatia</span>
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label>Peso final (kg/ave)</label>
+          <input type="number" id="inn_peso" value="2.395" step="0.01" min="0.1">
+        </div>
+        <div class="field">
+          <label>Mortalidad (%)</label>
+          <input type="number" id="inn_mort" value="3.4" step="0.1" min="0" max="100">
+        </div>
+        <div class="field">
+          <label>Edad del lote (días)</label>
+          <input type="number" id="inn_edad" value="35" step="1" min="1" max="120">
+        </div>
+        <div class="field">
+          <label>Consumo Ave (g)</label>
+          <input type="number" id="inn_consumo_g" value="3951.75" step="10" min="1">
+        </div>
+        <div class="field">
+          <label>Conversión alimenticia</label>
+          <input type="number" id="inn_conv" value="1.68" step="0.01" min="0.5">
+        </div>
+        <div class="field">
+          <label>Costo alimento (U$/ton)</label>
+          <input type="number" id="inn_costo_ton" value="640" step="5" min="1">
+        </div>
+        <div class="field">
+          <label>Inversión PI (U$/ton)</label>
+          <input type="number" id="inn_pi_ton" value="750" step="5" min="0">
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /inputs-wrap -->
+
+  <!-- ── KPIs DESTACADOS ── -->
+  <p class="section-title">📊 Indicadores clave — Diferencia Innatia vs. Chick Care</p>
+  <div class="highlight-grid">
+    <div class="highlight-box hl-green">
+      <span class="hl-label">Diferencia MA</span>
+      <span class="hl-value" id="kpi_ma">—</span>
+      <span class="hl-sub">Margen alimenticio</span>
+    </div>
+    <div class="highlight-box hl-gold">
+      <span class="hl-label">Valor diferencia ROI</span>
+      <span class="hl-value" id="kpi_roi_val">—</span>
+      <span class="hl-sub">Δ contribución PI en ROI</span>
+    </div>
+    <div class="highlight-box hl-gray">
+      <span class="hl-label">Δ Libras producidas</span>
+      <span class="hl-value" id="kpi_lbs">—</span>
+      <span class="hl-sub">Diferencia total del lote</span>
+    </div>
+    <div class="highlight-box hl-gold">
+      <span class="hl-label">Ingreso adicional</span>
+      <span class="hl-value" id="kpi_ing_add">—</span>
+      <span class="hl-sub">Por libras extra</span>
+    </div>
+  </div>
+
+  <!-- ── RESULTADOS DETALLADOS ── -->
+  <p class="section-title">📈 Resultados por grupo</p>
+  <div class="results-grid">
+
+    <div class="result-card">
+      <div class="card-header">
+        <span style="font-size:12px;font-weight:600;color:var(--muted)">PRODUCCIÓN</span>
+      </div>
+      <div class="col-headers">
+        <span class="col-label col-cc">Chick Care</span>
+        <span class="col-label col-inn">Innatia</span>
+      </div>
+      <div class="result-rows">
+        <div class="result-row">
+          <span class="result-label">Animales finales</span>
+          <div class="result-vals">
+            <span class="val val-cc" id="r_cc_af">—</span>
+            <span class="val val-inn" id="r_inn_af">—</span>
+          </div>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Kg vendidos</span>
+          <div class="result-vals">
+            <span class="val val-cc" id="r_cc_kg">—</span>
+            <span class="val val-inn" id="r_inn_kg">—</span>
+          </div>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Lb vendidas</span>
+          <div class="result-vals">
+            <span class="val val-cc" id="r_cc_lb">—</span>
+            <span class="val val-inn" id="r_inn_lb">—</span>
+          </div>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Lb producidas/pollo</span>
+          <div class="result-vals">
+            <span class="val val-cc" id="r_cc_lpp">—</span>
+            <span class="val val-inn" id="r_inn_lpp">—</span>
+          </div>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Ganancia diaria (kg/ave)</span>
+          <div class="result-vals">
+            <span class="val val-cc" id="r_cc_gdp">—</span>
+            <span class="val val-inn" id="r_inn_gdp">—</span>
+          </div>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Ventas U$</span>
+          <div class="result-vals">
+            <span class="val val-cc" id="r_cc_vta">—</span>
+            <span class="val val-inn" id="r_inn_vta">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-card">
+      <div class="card-header">
+        <span style="font-size:12px;font-weight:600;color:var(--muted)">COSTOS</span>
+      </div>
+      <div class="col-headers">
+        <span class="col-label col-cc">Chick Care</span>
+        <span class="col-label col-inn">Innatia</span>
+      </div>
+      <div class="result-rows">
+        <div class="result-row">
+          <span class="result-label">Costo/ave (PI)</span>
+          <div class="result-vals">
+            <span class="val val-cc" id="r_cc_cpi">—</span>
+            <span class="val val-inn" id="r_inn_cpi">—</span>
+          </div>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Costo total PI</span>
+          <div class="result-vals">
+            <span class="val val-cc" id="r_cc_ctpi">—</span>
+            <span class="val val-inn" id="r_inn_ctpi">—</span>
+          </div>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Consumo total lote (kg)</span>
+          <div class="result-vals">
+            <span class="val val-cc" id="r_cc_ctl">—</span>
+            <span class="val val-inn" id="r_inn_ctl">—</span>
+          </div>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Costo total alimento U$</span>
+          <div class="result-vals">
+            <span class="val val-cc" id="r_cc_cta">—</span>
+            <span class="val val-inn" id="r_inn_cta">—</span>
+          </div>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Costo U$/Lb</span>
+          <div class="result-vals">
+            <span class="val val-cc" id="r_cc_culb">—</span>
+            <span class="val val-inn" id="r_inn_culb">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-card">
+      <div class="card-header">
+        <span style="font-size:12px;font-weight:600;color:var(--muted)">RENTABILIDAD</span>
+      </div>
+      <div class="col-headers">
+        <span class="col-label col-cc">Chick Care</span>
+        <span class="col-label col-inn">Innatia</span>
+      </div>
+      <div class="result-rows">
+        <div class="result-row">
+          <span class="result-label">Margen Alimenticio (MA)</span>
+          <div class="result-vals">
+            <span class="val val-cc" id="r_cc_ma">—</span>
+            <span class="val val-inn" id="r_inn_ma">—</span>
+          </div>
+        </div>
+        <div class="result-row">
+          <span class="result-label">ROI</span>
+          <div class="result-vals">
+            <span class="val val-cc" id="r_cc_roi">—</span>
+            <span class="val val-inn" id="r_inn_roi">—</span>
+          </div>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Contrib. PI en ROI</span>
+          <div class="result-vals">
+            <span class="val val-cc" id="r_cc_cpi_roi">—</span>
+            <span class="val val-inn" id="r_inn_cpi_roi">—</span>
+          </div>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Partic. costo PI en total</span>
+          <div class="result-vals">
+            <span class="val val-cc" id="r_cc_ppi">—</span>
+            <span class="val val-inn" id="r_inn_ppi">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-card">
+      <div class="card-header">
+        <span style="font-size:12px;font-weight:600;color:var(--muted)">PUNTO DE CONVERSIÓN</span>
+      </div>
+      <div class="col-headers">
+        <span class="col-label col-cc">Chick Care</span>
+        <span class="col-label col-inn">Innatia</span>
+      </div>
+      <div class="result-rows">
+        <div class="result-row">
+          <span class="result-label">Costo punto conv. (0.01)</span>
+          <div class="result-vals">
+            <span class="val val-cc" id="r_cc_cpc">—</span>
+            <span class="val val-inn" id="r_inn_cpc">—</span>
+          </div>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Costo punto conv. ciclo</span>
+          <div class="result-vals">
+            <span class="val val-cc" id="r_cc_cpcc">—</span>
+            <span class="val val-inn" id="r_inn_cpcc">—</span>
+          </div>
+        </div>
+        <div class="result-row" style="background:var(--brand-dim);border-radius:6px;padding:10px 8px;margin-top:4px;">
+          <span class="result-label" style="font-weight:600;color:var(--brand)">Δ Costo diferencia PI</span>
+          <div class="result-vals">
+            <span class="val" id="r_costo_dif" style="color:var(--brand);min-width:100px;text-align:right">—</span>
+          </div>
+        </div>
+        <div class="result-row" style="background:var(--gold-dim);border-radius:6px;padding:10px 8px;">
+          <span class="result-label" style="font-weight:600;color:#8A5A00">Δ Diferencia MA</span>
+          <div class="result-vals">
+            <span class="val" id="r_dif_ma" style="color:#8A5A00;min-width:100px;text-align:right">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /results-grid -->
+
+  <!-- ── CHART ── -->
+  <div class="chart-card">
+    <div class="card-header">
+      <span style="font-size:12px;font-weight:600;color:var(--muted)">COMPARACIÓN VISUAL</span>
+    </div>
+    <div class="bars-wrap" id="bar-chart"></div>
+  </div>
+
+  <!-- ── CONCLUSIÓN ── -->
+  <p class="section-title">🏆 Conclusión del análisis</p>
+  <div id="conclusion-block"></div>
+
+  <!-- ── NOTA ── -->
+  <div class="note">
+    <strong>Metodología:</strong> Los parámetros con fondo gris en el Excel original son calculados automáticamente.
+    Conversión kg→lb usa factor <strong>2.2046</strong>. MA = Ventas U$ − Costo total alimento. ROI = (Ventas − Costo alimento) / Costo alimento.
+    La inversión U$/ton del PI está expresada en U$/kg en el cálculo: <em>Costo/ave = Consumo PI (kg) × (Inversión U$/ton ÷ 1000)</em>.
+    La dieta ganadora se determina por mayoría en 4 indicadores: Peso final, Conversión alimenticia, Margen Alimenticio y ROI.
+  </div>
+
+</div><!-- /main -->
+
+<script>
+var $ = function(id) { return document.getElementById(id); };
+
+function v(id) {
+  var el = $(id);
+  return el ? (parseFloat(el.value) || 0) : 0;
+}
+
+function fmt(n, dec, prefix) {
+  dec    = dec    === undefined ? 0  : dec;
+  prefix = prefix === undefined ? '' : prefix;
+  if (isNaN(n) || !isFinite(n)) return '—';
+  var abs = Math.abs(n).toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec});
+  return (n < 0 ? '-' : '') + prefix + abs;
+}
+
+function pct(n, dec) {
+  dec = dec === undefined ? 2 : dec;
+  if (isNaN(n) || !isFinite(n)) return '—';
+  return (n * 100).toFixed(dec) + '%';
+}
+
+function score(ccVal, innVal, lowerIsBetter) {
+  var eps = Math.abs(ccVal + innVal) * 0.0001;
+  if (Math.abs(ccVal - innVal) <= eps) return 'tie';
+  if (lowerIsBetter) return ccVal < innVal ? 'cc' : 'inn';
+  return innVal > ccVal ? 'inn' : 'cc';
+}
+
+function compute(d, animales, precio_lb, consumo_pi) {
+  var af      = animales - animales * d.mort;
+  var kg      = af * d.peso;
+  var lb      = kg * 2.2046;
+  var ventas  = lb * precio_lb;
+  var lpp     = lb / af;
+  var gdp     = d.peso / d.edad;
+  var cpi_ave = consumo_pi * d.pi_ton;
+  var ctpi    = cpi_ave * af;
+  var ctl     = (d.consumo_g / 1000) * af;
+  var cta     = (d.costo_ton / 1000) * ctl;
+  var cpc     = 0.01 * (d.costo_ton / 1000);
+  var cpcc    = kg * (cta / ctl) * 0.01;
+  var ma      = ventas - cta;
+  var roi     = (ventas - cta) / cta;
+  var ppi     = ctpi / cta;
+  var cpi_roi = ppi / roi;
+  var culb    = cta / lb;
+  return { af: af, kg: kg, lb: lb, ventas: ventas, lpp: lpp, gdp: gdp,
+           cpi_ave: cpi_ave, ctpi: ctpi, ctl: ctl, cta: cta,
+           cpc: cpc, cpcc: cpcc, ma: ma, roi: roi, ppi: ppi,
+           cpi_roi: cpi_roi, culb: culb };
+}
+
+function set(id, val) {
+  var el = $(id);
+  if (el) el.textContent = val;
+}
+
+function calc() {
+  var animales   = v('animales');
+  var precio_lb  = v('precio_lb');
+  var consumo_pi = v('consumo_pi');
+
+  var cc = {
+    peso:      v('cc_peso'),
+    mort:      v('cc_mort') / 100,
+    edad:      v('cc_edad') || 35,
+    consumo_g: v('cc_consumo_g'),
+    conv:      v('cc_conv'),
+    costo_ton: v('cc_costo_ton'),
+    pi_ton:    v('cc_pi_ton') / 1000
+  };
+
+  var inn = {
+    peso:      v('inn_peso'),
+    mort:      v('inn_mort') / 100,
+    edad:      v('inn_edad') || 35,
+    consumo_g: v('inn_consumo_g'),
+    conv:      v('inn_conv'),
+    costo_ton: v('inn_costo_ton'),
+    pi_ton:    v('inn_pi_ton') / 1000
+  };
+
+  set('header-edad-cc',  cc.edad);
+  set('header-edad-inn', inn.edad);
+
+  var C = compute(cc,  animales, precio_lb, consumo_pi);
+  var I = compute(inn, animales, precio_lb, consumo_pi);
+
+  var aumento_lpp   = I.lpp - C.lpp;
+  var dif_lb        = aumento_lpp * I.af;
+  var costo_dif     = dif_lb * precio_lb;
+  var dif_ma        = I.ma - C.ma;
+  var dif_roi       = I.cpi_roi - C.cpi_roi;
+  var valor_dif_roi = I.ventas * dif_roi;
+
+  // KPIs
+  set('kpi_ma',      fmt(dif_ma, 2, '$'));
+  set('kpi_roi_val', fmt(valor_dif_roi, 2, '$'));
+  set('kpi_lbs',     fmt(dif_lb, 0));
+  set('kpi_ing_add', fmt(costo_dif, 2, '$'));
+
+  // Producción
+  set('r_cc_af',   fmt(C.af, 0));
+  set('r_inn_af',  fmt(I.af, 0));
+  set('r_cc_kg',   fmt(C.kg, 0));
+  set('r_inn_kg',  fmt(I.kg, 0));
+  set('r_cc_lb',   fmt(C.lb, 0));
+  set('r_inn_lb',  fmt(I.lb, 0));
+  set('r_cc_lpp',  fmt(C.lpp, 4));
+  set('r_inn_lpp', fmt(I.lpp, 4));
+  set('r_cc_gdp',  fmt(C.gdp, 4));
+  set('r_inn_gdp', fmt(I.gdp, 4));
+  set('r_cc_vta',  fmt(C.ventas, 2, '$'));
+  set('r_inn_vta', fmt(I.ventas, 2, '$'));
+
+  // Costos
+  set('r_cc_cpi',   fmt(C.cpi_ave, 4, '$'));
+  set('r_inn_cpi',  fmt(I.cpi_ave, 4, '$'));
+  set('r_cc_ctpi',  fmt(C.ctpi, 2, '$'));
+  set('r_inn_ctpi', fmt(I.ctpi, 2, '$'));
+  set('r_cc_ctl',   fmt(C.ctl, 0));
+  set('r_inn_ctl',  fmt(I.ctl, 0));
+  set('r_cc_cta',   fmt(C.cta, 2, '$'));
+  set('r_inn_cta',  fmt(I.cta, 2, '$'));
+  set('r_cc_culb',  fmt(C.culb, 5, '$'));
+  set('r_inn_culb', fmt(I.culb, 5, '$'));
+
+  // Rentabilidad
+  set('r_cc_ma',       fmt(C.ma, 2, '$'));
+  set('r_inn_ma',      fmt(I.ma, 2, '$'));
+  set('r_cc_roi',      pct(C.roi));
+  set('r_inn_roi',     pct(I.roi));
+  set('r_cc_cpi_roi',  pct(C.cpi_roi));
+  set('r_inn_cpi_roi', pct(I.cpi_roi));
+  set('r_cc_ppi',      pct(C.ppi));
+  set('r_inn_ppi',     pct(I.ppi));
+
+  // Punto conversión
+  set('r_cc_cpc',    fmt(C.cpc, 5, '$'));
+  set('r_inn_cpc',   fmt(I.cpc, 5, '$'));
+  set('r_cc_cpcc',   fmt(C.cpcc, 2, '$'));
+  set('r_inn_cpcc',  fmt(I.cpcc, 2, '$'));
+  set('r_costo_dif', fmt(costo_dif, 2, '$'));
+  set('r_dif_ma',    fmt(dif_ma, 2, '$'));
+
+  // Gráfico de barras
+  var bars = [
+    { label: 'Ventas U$',          ccv: C.ventas, innv: I.ventas, isUSD: true  },
+    { label: 'Costo alimento U$',  ccv: C.cta,    innv: I.cta,    isUSD: true  },
+    { label: 'Margen Alimenticio', ccv: C.ma,     innv: I.ma,     isUSD: true  },
+    { label: 'Libras vendidas',    ccv: C.lb,     innv: I.lb,     isUSD: false }
+  ];
+
+  var chart = $('bar-chart');
+  chart.innerHTML = '';
+  var i;
+  for (i = 0; i < bars.length; i++) {
+    var b = bars[i];
+    var maxVal = Math.max(b.ccv, b.innv);
+    var pcc  = maxVal > 0 ? ((b.ccv / maxVal) * 100).toFixed(1) : 0;
+    var pinn = maxVal > 0 ? ((b.innv / maxVal) * 100).toFixed(1) : 0;
+    var fcc  = b.isUSD ? fmt(b.ccv, 0, '$')  : fmt(b.ccv, 0);
+    var finn = b.isUSD ? fmt(b.innv, 0, '$') : fmt(b.innv, 0);
+    chart.innerHTML += '<div class="bar-row">' +
+      '<div class="bar-meta"><span>' + b.label + ' — Chick Care</span><span>' + fcc + '</span></div>' +
+      '<div class="bar-track"><div class="bar-fill cc" style="width:' + pcc + '%"></div></div>' +
+      '<div class="bar-meta" style="margin-top:4px"><span>' + b.label + ' — Innatia</span><span>' + finn + '</span></div>' +
+      '<div class="bar-track"><div class="bar-fill inn" style="width:' + pinn + '%"></div></div>' +
+      '</div>';
+  }
+
+  // Conclusión
+  var delta_peso_g   = (inn.peso - cc.peso) * 1000;
+  var delta_peso_kg  = inn.peso - cc.peso;
+  var delta_conv     = cc.conv - inn.conv;
+  var delta_conv_pts = Math.round(Math.abs(delta_conv) / 0.01);
+  var delta_ma       = I.ma - C.ma;
+  var delta_ma_pct   = (delta_ma / C.ma) * 100;
+  var delta_roi_pts  = (I.roi - C.roi) * 100;
+  var costo_punto    = I.cpcc;
+  var delta_gdp_g    = (I.gdp - C.gdp) * 1000;
+
+  var w_peso = score(cc.peso,  inn.peso,  false);
+  var w_gdp  = score(C.gdp,   I.gdp,   false);
+  var w_conv = score(cc.conv,  inn.conv,  true);
+  var w_ma   = score(C.ma,    I.ma,    false);
+  var w_roi  = score(C.roi,   I.roi,   false);
+  var winners = [w_peso, w_gdp, w_conv, w_ma, w_roi];
+
+  var pts_cc = 0, pts_inn = 0;
+  for (i = 0; i < winners.length; i++) {
+    if (winners[i] === 'cc')  pts_cc++;
+    if (winners[i] === 'inn') pts_inn++;
+  }
+
+  var isTie      = pts_cc === pts_inn;
+  var topPts     = Math.max(pts_cc, pts_inn);
+  var winnerName = isTie ? 'Empate técnico' : (pts_inn > pts_cc ? 'Innatia' : 'Chick Care');
+  var wColor     = isTie ? 'tie' : (pts_inn > pts_cc ? 'inn' : 'cc');
+  var trophy     = isTie ? '🤝' : '🏆';
+  var subText    = isTie
+    ? 'Ambas dietas son equivalentes con los parámetros actuales'
+    : 'Supera en ' + topPts + ' de 5 indicadores clave evaluados';
+
+  // Insight texts
+  var dg_peso  = Math.abs(delta_peso_g);
+  var dkg_peso = Math.abs(delta_peso_kg);
+  var ins_peso, ins_gdp, ins_conv, ins_ma, ins_roi;
+  var edadNote = cc.edad !== inn.edad
+    ? ' (ciclos de ' + cc.edad + ' vs ' + inn.edad + ' dias)'
+    : ' (ciclo de ' + cc.edad + ' dias)';
+
+  if (w_peso === 'inn') {
+    ins_peso = 'Innatia produce <strong>+' + dg_peso.toFixed(0) + ' g mas por ave</strong> (+' + (dkg_peso*2.2046).toFixed(3) + ' lb), lo que sobre ' + fmt(I.af,0) + ' animales suma <strong>' + fmt(dkg_peso*I.af,0) + ' kg adicionales</strong> de carne vendible.';
+  } else if (w_peso === 'cc') {
+    ins_peso = 'Chick Care supera en <strong>' + dg_peso.toFixed(0) + ' g por ave</strong>. Con ' + fmt(C.af,0) + ' animales representa <strong>' + fmt(dkg_peso*C.af,0) + ' kg adicionales</strong> frente a Innatia.';
+  } else {
+    ins_peso = 'Ambas dietas producen el mismo peso por ave (' + fmt(cc.peso,3) + ' kg).';
+  }
+
+  if (w_gdp === 'inn') {
+    ins_gdp = 'Innatia alcanza <strong>' + fmt(I.gdp,4) + ' kg/ave/dia</strong> frente a <strong>' + fmt(C.gdp,4) + '</strong> de Chick Care — <strong>+' + Math.abs(delta_gdp_g).toFixed(1) + ' g/dia mas</strong>' + edadNote + '.';
+  } else if (w_gdp === 'cc') {
+    ins_gdp = 'Chick Care crece mas rapido: <strong>' + fmt(C.gdp,4) + ' kg/ave/dia</strong> vs <strong>' + fmt(I.gdp,4) + '</strong> de Innatia — diferencia de <strong>' + Math.abs(delta_gdp_g).toFixed(1) + ' g/dia</strong>' + edadNote + '.';
+  } else {
+    ins_gdp = 'La ganancia diaria es identica en ambas dietas (' + fmt(C.gdp,4) + ' kg/ave/dia)' + edadNote + '.';
+  }
+
+  var ptsTxt = delta_conv_pts + (delta_conv_pts !== 1 ? ' puntos' : ' punto') + ' (' + Math.abs(delta_conv).toFixed(2) + ')';
+  if (w_conv === 'inn') {
+    ins_conv = 'Innatia mejora la conversion en <strong>' + ptsTxt + '</strong>. Cada punto de 0.01 cuesta <strong>' + fmt(costo_punto,2,'$') + '</strong> en este lote, equivalente a un ahorro de <strong>' + fmt(costo_punto*delta_conv_pts,2,'$') + '</strong>.';
+  } else if (w_conv === 'cc') {
+    ins_conv = 'Chick Care convierte mejor por <strong>' + ptsTxt + '</strong>, ahorrando aprox. <strong>' + fmt(costo_punto*delta_conv_pts,2,'$') + '</strong> en alimento.';
+  } else {
+    ins_conv = 'La conversion alimenticia es identica en ambas dietas (' + cc.conv.toFixed(2) + ').';
+  }
+
+  var abs_ma  = Math.abs(delta_ma);
+  var abs_pct = Math.abs(delta_ma_pct);
+  if (w_ma === 'inn') {
+    ins_ma = 'El MA de Innatia es <strong>' + fmt(I.ma,2,'$') + '</strong> frente a <strong>' + fmt(C.ma,2,'$') + '</strong> de Chick Care — diferencia de <strong>+' + fmt(abs_ma,2,'$') + ' (+' + abs_pct.toFixed(1) + '%)</strong> a favor de Innatia.';
+  } else if (w_ma === 'cc') {
+    ins_ma = 'Chick Care genera mayor MA: <strong>' + fmt(C.ma,2,'$') + '</strong> vs <strong>' + fmt(I.ma,2,'$') + '</strong> — diferencia de <strong>' + fmt(abs_ma,2,'$') + ' (' + abs_pct.toFixed(1) + '%)</strong>.';
+  } else {
+    ins_ma = 'El Margen Alimenticio es practicamente igual en ambas dietas (' + fmt(C.ma,2,'$') + ').';
+  }
+
+  var abs_pts = Math.abs(delta_roi_pts);
+  if (w_roi === 'inn') {
+    ins_roi = 'Innatia retorna <strong>' + pct(I.roi) + '</strong> vs <strong>' + pct(C.roi) + '</strong> de Chick Care — <strong>+' + abs_pts.toFixed(2) + ' pp de ventaja</strong>. Por cada dolar en alimento, Innatia genera <strong>' + fmt(I.roi-C.roi,4,'$') + ' mas</strong>.';
+  } else if (w_roi === 'cc') {
+    ins_roi = 'Chick Care tiene mayor ROI: <strong>' + pct(C.roi) + '</strong> vs <strong>' + pct(I.roi) + '</strong> — ventaja de <strong>' + abs_pts.toFixed(2) + ' pp</strong>.';
+  } else {
+    ins_roi = 'El ROI es equivalente en ambas dietas (' + pct(C.roi) + ').';
+  }
+
+  var indData = [
+    { lbl: 'Peso final por ave',          icon: '⚖️', w: w_peso, ins: ins_peso },
+    { lbl: 'Ganancia diaria (kg/ave/dia)',icon: '📅', w: w_gdp,  ins: ins_gdp  },
+    { lbl: 'Conversion alimenticia',      icon: '🌾', w: w_conv, ins: ins_conv },
+    { lbl: 'Margen Alimenticio (MA)',     icon: '💰', w: w_ma,   ins: ins_ma   },
+    { lbl: 'ROI sobre alimento',          icon: '📈', w: w_roi,  ins: ins_roi  }
+  ];
+
+  var rowsHTML = '';
+  for (i = 0; i < indData.length; i++) {
+    var ind = indData[i];
+    var cls = ind.w === 'tie' ? 'draw' : (ind.w === 'cc' ? 'win-cc' : 'win-inn');
+    rowsHTML += '<div class="score-row ' + cls + '">' +
+      '<span class="score-icon">' + ind.icon + '</span>' +
+      '<div class="score-text-wrap">' +
+        '<span class="score-label">' + ind.lbl + '</span>' +
+        '<span class="score-insight">' + ind.ins + '</span>' +
+      '</div></div>';
+  }
+
+  var pillHTML = isTie ? '' : '<div class="conclusion-score-pill">' + topPts + ' / 5</div>';
+  $('conclusion-block').innerHTML =
+    '<div class="conclusion-wrap' + (wColor === 'tie' ? ' tie' : '') + '">' +
+      '<div class="conclusion-header">' +
+        '<span class="conclusion-trophy">' + trophy + '</span>' +
+        '<div>' +
+          '<div class="conclusion-winner-label">Dieta recomendada</div>' +
+          '<div class="conclusion-winner-name">' + winnerName + '</div>' +
+          '<div class="conclusion-winner-sub">' + subText + '</div>' +
+        '</div>' +
+        pillHTML +
+      '</div>' +
+      '<div class="conclusion-body">' + rowsHTML + '</div>' +
+    '</div>';
+}
+
+var inputs = document.querySelectorAll('input[type="number"]');
+var i;
+for (i = 0; i < inputs.length; i++) {
+  inputs[i].addEventListener('input', calc);
+}
+
+calc();
+</script>
+</body>
+</html>
