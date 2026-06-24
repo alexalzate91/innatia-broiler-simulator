@@ -356,6 +356,27 @@
   /* ── DIVIDER ── */
   .divider { height: 1px; background: var(--border); margin: 24px 0; }
 
+  /* ── CARD TITLE INPUT ── */
+  .card-title-input {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    background: transparent;
+    border: none;
+    border-bottom: 2px dashed var(--border);
+    outline: none;
+    width: 100%;
+    padding: 2px 4px;
+    transition: border-color .15s;
+  }
+  .card-title-input:focus {
+    border-bottom-color: #3B82F6;
+    background: #EFF6FF;
+    border-radius: 4px 4px 0 0;
+  }
+  .card-title-input::placeholder { color: var(--muted); font-weight: 400; }
+
   /* ── CONCLUSIÓN ── */
   .conclusion-wrap {
     border-radius: var(--radius);
@@ -483,12 +504,12 @@
   <div class="header-text">
     <h1>Análisis Comparativo — Dietas Preiniciales</h1>
     <p>Retorno de inversión · Pollo de engorde</p>
-    <span class="badge">Innatia vs. Chick Care</span>
+    <span class="badge">Innatia vs. <span id="badge-nombre-cc">Chick Care</span></span>
   </div>
   <div class="header-ages">
     <div class="header-age-chip">
       <span class="chip-dot chip-cc"></span>
-      <span class="chip-name">Chick Care</span>
+      <span class="chip-name" id="header-nombre-cc">Chick Care</span>
       <span class="chip-value"><span id="header-edad-cc">35</span> días</span>
     </div>
     <div class="header-age-chip">
@@ -528,11 +549,11 @@
   <p class="section-title">📋 Parámetros por dieta</p>
   <div class="inputs-wrap">
 
-    <!-- Chick Care -->
+    <!-- Dieta comparativa -->
     <div class="card">
       <div class="card-header">
         <div class="card-dot dot-cc"></div>
-        <span class="card-title">Chick Care (Control)</span>
+        <input type="text" id="cc_nombre" value="Chick Care" placeholder="Nombre de la dieta..." class="card-title-input">
       </div>
       <div class="field-grid">
         <div class="field">
@@ -607,7 +628,7 @@
   </div><!-- /inputs-wrap -->
 
   <!-- ── KPIs DESTACADOS ── -->
-  <p class="section-title">📊 Indicadores clave — Diferencia Innatia vs. Chick Care</p>
+  <p class="section-title">📊 Indicadores clave — Innatia vs. <span id="kpi-nombre-cc">Chick Care</span></p>
   <div class="highlight-grid">
     <div class="highlight-box hl-green">
       <span class="hl-label">Diferencia MA</span>
@@ -640,7 +661,7 @@
         <span style="font-size:12px;font-weight:600;color:var(--muted)">PRODUCCIÓN</span>
       </div>
       <div class="col-headers">
-        <span class="col-label col-cc">Chick Care</span>
+        <span class="col-label col-cc"><span class="cc-name-ref">Chick Care</span></span>
         <span class="col-label col-inn">Innatia</span>
       </div>
       <div class="result-rows">
@@ -694,7 +715,7 @@
         <span style="font-size:12px;font-weight:600;color:var(--muted)">COSTOS</span>
       </div>
       <div class="col-headers">
-        <span class="col-label col-cc">Chick Care</span>
+        <span class="col-label col-cc"><span class="cc-name-ref">Chick Care</span></span>
         <span class="col-label col-inn">Innatia</span>
       </div>
       <div class="result-rows">
@@ -741,7 +762,7 @@
         <span style="font-size:12px;font-weight:600;color:var(--muted)">RENTABILIDAD</span>
       </div>
       <div class="col-headers">
-        <span class="col-label col-cc">Chick Care</span>
+        <span class="col-label col-cc"><span class="cc-name-ref">Chick Care</span></span>
         <span class="col-label col-inn">Innatia</span>
       </div>
       <div class="result-rows">
@@ -781,7 +802,7 @@
         <span style="font-size:12px;font-weight:600;color:var(--muted)">PUNTO DE CONVERSIÓN</span>
       </div>
       <div class="col-headers">
-        <span class="col-label col-cc">Chick Care</span>
+        <span class="col-label col-cc"><span class="cc-name-ref">Chick Care</span></span>
         <span class="col-label col-inn">Innatia</span>
       </div>
       <div class="result-rows">
@@ -921,6 +942,20 @@ function calc() {
     pi_ton:    v('inn_pi_ton') / 1000
   };
 
+  var nombreCC = (function() {
+    var el = $('cc_nombre');
+    var n = el ? el.value.trim() : '';
+    return n.length > 0 ? n : 'Dieta comparativa';
+  }());
+
+  // Propagar nombre a todos los elementos que lo muestran
+  set('badge-nombre-cc', nombreCC);
+  set('header-nombre-cc', nombreCC);
+  set('kpi-nombre-cc', nombreCC);
+  var ccRefs = document.querySelectorAll('.cc-name-ref');
+  var ri;
+  for (ri = 0; ri < ccRefs.length; ri++) { ccRefs[ri].textContent = nombreCC; }
+
   set('header-edad-cc',  cc.edad);
   set('header-edad-inn', inn.edad);
 
@@ -1003,7 +1038,7 @@ function calc() {
     var fcc  = b.isUSD ? fmt(b.ccv, 0, '$')  : fmt(b.ccv, 0);
     var finn = b.isUSD ? fmt(b.innv, 0, '$') : fmt(b.innv, 0);
     chart.innerHTML += '<div class="bar-row">' +
-      '<div class="bar-meta"><span>' + b.label + ' — Chick Care</span><span>' + fcc + '</span></div>' +
+      '<div class="bar-meta"><span>' + b.label + ' — ' + nombreCC + '</span><span>' + fcc + '</span></div>' +
       '<div class="bar-track"><div class="bar-fill cc" style="width:' + pcc + '%"></div></div>' +
       '<div class="bar-meta" style="margin-top:4px"><span>' + b.label + ' — Innatia</span><span>' + finn + '</span></div>' +
       '<div class="bar-track"><div class="bar-fill inn" style="width:' + pinn + '%"></div></div>' +
@@ -1036,7 +1071,7 @@ function calc() {
 
   var isTie      = pts_cc === pts_inn;
   var topPts     = Math.max(pts_cc, pts_inn);
-  var winnerName = isTie ? 'Empate técnico' : (pts_inn > pts_cc ? 'Innatia' : 'Chick Care');
+  var winnerName = isTie ? 'Empate tecnico' : (pts_inn > pts_cc ? 'Innatia' : nombreCC);
   var wColor     = isTie ? 'tie' : (pts_inn > pts_cc ? 'inn' : 'cc');
   var trophy     = isTie ? '🤝' : '🏆';
   var subText    = isTie
@@ -1054,15 +1089,15 @@ function calc() {
   if (w_peso === 'inn') {
     ins_peso = 'Innatia produce <strong>+' + dg_peso.toFixed(0) + ' g mas por ave</strong> (+' + (dkg_peso*2.2046).toFixed(3) + ' lb), lo que sobre ' + fmt(I.af,0) + ' animales suma <strong>' + fmt(dkg_peso*I.af,0) + ' kg adicionales</strong> de carne vendible.';
   } else if (w_peso === 'cc') {
-    ins_peso = 'Chick Care supera en <strong>' + dg_peso.toFixed(0) + ' g por ave</strong>. Con ' + fmt(C.af,0) + ' animales representa <strong>' + fmt(dkg_peso*C.af,0) + ' kg adicionales</strong> frente a Innatia.';
+    ins_peso = nombreCC + ' supera en <strong>' + dg_peso.toFixed(0) + ' g por ave</strong>. Con ' + fmt(C.af,0) + ' animales representa <strong>' + fmt(dkg_peso*C.af,0) + ' kg adicionales</strong> frente a Innatia.';
   } else {
     ins_peso = 'Ambas dietas producen el mismo peso por ave (' + fmt(cc.peso,3) + ' kg).';
   }
 
   if (w_gdp === 'inn') {
-    ins_gdp = 'Innatia alcanza <strong>' + fmt(I.gdp,4) + ' kg/ave/dia</strong> frente a <strong>' + fmt(C.gdp,4) + '</strong> de Chick Care — <strong>+' + Math.abs(delta_gdp_g).toFixed(1) + ' g/dia mas</strong>' + edadNote + '.';
+    ins_gdp = 'Innatia alcanza <strong>' + fmt(I.gdp,4) + ' kg/ave/dia</strong> frente a <strong>' + fmt(C.gdp,4) + '</strong> de ' + nombreCC + ' — <strong>+' + Math.abs(delta_gdp_g).toFixed(1) + ' g/dia mas</strong>' + edadNote + '.';
   } else if (w_gdp === 'cc') {
-    ins_gdp = 'Chick Care crece mas rapido: <strong>' + fmt(C.gdp,4) + ' kg/ave/dia</strong> vs <strong>' + fmt(I.gdp,4) + '</strong> de Innatia — diferencia de <strong>' + Math.abs(delta_gdp_g).toFixed(1) + ' g/dia</strong>' + edadNote + '.';
+    ins_gdp = nombreCC + ' crece mas rapido: <strong>' + fmt(C.gdp,4) + ' kg/ave/dia</strong> vs <strong>' + fmt(I.gdp,4) + '</strong> de Innatia — diferencia de <strong>' + Math.abs(delta_gdp_g).toFixed(1) + ' g/dia</strong>' + edadNote + '.';
   } else {
     ins_gdp = 'La ganancia diaria es identica en ambas dietas (' + fmt(C.gdp,4) + ' kg/ave/dia)' + edadNote + '.';
   }
@@ -1071,7 +1106,7 @@ function calc() {
   if (w_conv === 'inn') {
     ins_conv = 'Innatia mejora la conversion en <strong>' + ptsTxt + '</strong>. Cada punto de 0.01 cuesta <strong>' + fmt(costo_punto,2,'$') + '</strong> en este lote, equivalente a un ahorro de <strong>' + fmt(costo_punto*delta_conv_pts,2,'$') + '</strong>.';
   } else if (w_conv === 'cc') {
-    ins_conv = 'Chick Care convierte mejor por <strong>' + ptsTxt + '</strong>, ahorrando aprox. <strong>' + fmt(costo_punto*delta_conv_pts,2,'$') + '</strong> en alimento.';
+    ins_conv = nombreCC + ' convierte mejor por <strong>' + ptsTxt + '</strong>, ahorrando aprox. <strong>' + fmt(costo_punto*delta_conv_pts,2,'$') + '</strong> en alimento.';
   } else {
     ins_conv = 'La conversion alimenticia es identica en ambas dietas (' + cc.conv.toFixed(2) + ').';
   }
@@ -1079,18 +1114,18 @@ function calc() {
   var abs_ma  = Math.abs(delta_ma);
   var abs_pct = Math.abs(delta_ma_pct);
   if (w_ma === 'inn') {
-    ins_ma = 'El MA de Innatia es <strong>' + fmt(I.ma,2,'$') + '</strong> frente a <strong>' + fmt(C.ma,2,'$') + '</strong> de Chick Care — diferencia de <strong>+' + fmt(abs_ma,2,'$') + ' (+' + abs_pct.toFixed(1) + '%)</strong> a favor de Innatia.';
+    ins_ma = 'El MA de Innatia es <strong>' + fmt(I.ma,2,'$') + '</strong> frente a <strong>' + fmt(C.ma,2,'$') + '</strong> de ' + nombreCC + ' — diferencia de <strong>+' + fmt(abs_ma,2,'$') + ' (+' + abs_pct.toFixed(1) + '%)</strong> a favor de Innatia.';
   } else if (w_ma === 'cc') {
-    ins_ma = 'Chick Care genera mayor MA: <strong>' + fmt(C.ma,2,'$') + '</strong> vs <strong>' + fmt(I.ma,2,'$') + '</strong> — diferencia de <strong>' + fmt(abs_ma,2,'$') + ' (' + abs_pct.toFixed(1) + '%)</strong>.';
+    ins_ma = nombreCC + ' genera mayor MA: <strong>' + fmt(C.ma,2,'$') + '</strong> vs <strong>' + fmt(I.ma,2,'$') + '</strong> — diferencia de <strong>' + fmt(abs_ma,2,'$') + ' (' + abs_pct.toFixed(1) + '%)</strong>.';
   } else {
     ins_ma = 'El Margen Alimenticio es practicamente igual en ambas dietas (' + fmt(C.ma,2,'$') + ').';
   }
 
   var abs_pts = Math.abs(delta_roi_pts);
   if (w_roi === 'inn') {
-    ins_roi = 'Innatia retorna <strong>' + pct(I.roi) + '</strong> vs <strong>' + pct(C.roi) + '</strong> de Chick Care — <strong>+' + abs_pts.toFixed(2) + ' pp de ventaja</strong>. Por cada dolar en alimento, Innatia genera <strong>' + fmt(I.roi-C.roi,4,'$') + ' mas</strong>.';
+    ins_roi = 'Innatia retorna <strong>' + pct(I.roi) + '</strong> vs <strong>' + pct(C.roi) + '</strong> de ' + nombreCC + ' — <strong>+' + abs_pts.toFixed(2) + ' pp de ventaja</strong>. Por cada dolar en alimento, Innatia genera <strong>' + fmt(I.roi-C.roi,4,'$') + ' mas</strong>.';
   } else if (w_roi === 'cc') {
-    ins_roi = 'Chick Care tiene mayor ROI: <strong>' + pct(C.roi) + '</strong> vs <strong>' + pct(I.roi) + '</strong> — ventaja de <strong>' + abs_pts.toFixed(2) + ' pp</strong>.';
+    ins_roi = nombreCC + ' tiene mayor ROI: <strong>' + pct(C.roi) + '</strong> vs <strong>' + pct(I.roi) + '</strong> — ventaja de <strong>' + abs_pts.toFixed(2) + ' pp</strong>.';
   } else {
     ins_roi = 'El ROI es equivalente en ambas dietas (' + pct(C.roi) + ').';
   }
@@ -1136,6 +1171,8 @@ var i;
 for (i = 0; i < inputs.length; i++) {
   inputs[i].addEventListener('input', calc);
 }
+var nombreInput = $('cc_nombre');
+if (nombreInput) { nombreInput.addEventListener('input', calc); }
 
 calc();
 </script>
